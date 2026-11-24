@@ -1,25 +1,29 @@
+import { ZoomIn } from 'lucide-react'
+import { publicUrl } from '../config'
 import { useLanguage } from '../i18n/LanguageContext'
 
 export function Workflow() {
   const { copy } = useLanguage()
+  const workflow = copy.home.workflow
+  const imageUrl = publicUrl('media/bearing-section-desktop.webp')
+  const desktop = workflow.desktop
 
   return (
     <section className="section-pad workflow-section" id="workflow" aria-labelledby="workflow-title">
       <div className="page-shell">
         <div className="workflow-heading-row">
-          <h2 id="workflow-title">{copy.home.workflow.title}</h2>
-          <p>{copy.home.workflow.support}</p>
+          <h2 id="workflow-title">{workflow.title}</h2>
         </div>
-
-        <ol className="workflow-sequence">
-          {copy.home.workflow.steps.map((step) => (
-            <li key={step.title}>
-              <h3>{step.title}</h3>
-              <p className="workflow-input">{step.input}</p>
-              <p>{step.output}</p>
-            </li>
-          ))}
-        </ol>
+        <figure className="workspace-capture">
+          <a className="workspace-image" href={imageUrl} aria-label={desktop.enlarge}>
+            <img alt={desktop.alt} width={1360} height={840} loading="lazy" src={imageUrl} />
+            <ZoomIn aria-hidden="true" size={20} />
+          </a>
+          <figcaption>
+            <h3>{desktop.title}</h3>
+            <p>{desktop.description}</p>
+          </figcaption>
+        </figure>
       </div>
     </section>
   )

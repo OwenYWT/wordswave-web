@@ -32,9 +32,9 @@ describe('bilingual content contract', () => {
       'Review the result',
     ])
     expect(content.zh.home.hero.lines).toEqual([
-      '描述零件需求',
-      '生成 CAD 模型',
-      '检查输出结果',
+      '写下设计要求',
+      '生成零件模型',
+      '逐项核对尺寸',
     ])
     expect(content.en.product.demo.toolbar).toBe('WordsWave / Interactive preview')
     expect(content.zh.product.demo.toolbar).toBe('WordsWave / 交互预览')

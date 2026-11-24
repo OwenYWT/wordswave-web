@@ -1,12 +1,13 @@
+import { HeadingText } from './HeadingText'
 import { Check, ChevronRight, Download, SlidersHorizontal, Terminal } from 'lucide-react'
 import { useState } from 'react'
 import { useLanguage } from '../i18n/LanguageContext'
 import { CadModel } from './CadModel'
 
-export function ProductDemo() {
+export function ProductDemo({ initialId }: { initialId?: string | null } = {}) {
   const { copy } = useLanguage()
   const { cadExamples } = copy
-  const [activeId, setActiveId] = useState(cadExamples[0].id)
+  const [activeId, setActiveId] = useState(cadExamples.find(item => item.id === initialId)?.id ?? cadExamples[0].id)
   const active = cadExamples.find((example) => example.id === activeId) ?? cadExamples[0]
   const labels = copy.product.demo
 
@@ -14,8 +15,7 @@ export function ProductDemo() {
     <section className="section-pad product-section" id="preview" aria-labelledby="product-demo-title">
       <div className="page-shell">
         <div className="product-heading-row">
-          <h2 id="product-demo-title">{labels.title}</h2>
-          <p>{labels.support}</p>
+          <h2 id="product-demo-title"><HeadingText>{labels.title}</HeadingText></h2>
         </div>
 
         <div className="product-shell">

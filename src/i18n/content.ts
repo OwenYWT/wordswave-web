@@ -37,6 +37,14 @@ interface ListItem {
   description: string
 }
 
+interface AssemblyCopy {
+  name: string
+  title: string
+  description: string
+  note: string
+  steps: readonly [ListItem, ListItem, ListItem, ListItem]
+}
+
 interface SiteCopy {
   meta: Record<PageKey, string>
   a11y: {
@@ -73,24 +81,35 @@ interface SiteCopy {
       lines: readonly [string, string, string]
       support: string
       action: string
-      scroll: string
-      scrollLabel: string
+      play: string
+      filmTitle: string
+      openVideo: string
+      chaptersLabel: string
+      chapters: readonly [string, string, string]
     }
-    values: {
-      label: string
+    plate: {
+      contents: string
+      nav: string
       title: string
-      support: string
-      items: readonly ListItem[]
+      requestLabel: string
+      request: string
+      checkLabel: string
+      checks: readonly ListItem[]
+      alt: string
+      caption: string
+      watch: string
+    }
+    gallery: {
+      title: string
+      choose: string
+      play: string
+      inspect: string
+      bearing: AssemblyCopy
+      coupling: AssemblyCopy
     }
     workflow: {
-      label: string
       title: string
-      support: string
-      steps: readonly {
-        title: string
-        input: string
-        output: string
-      }[]
+      desktop: ListItem & { alt: string; enlarge: string }
     }
     closing: {
       label: string
@@ -109,7 +128,6 @@ interface SiteCopy {
     demo: {
       label: string
       title: string
-      support: string
       toolbar: string
       synchronized: string
       requests: string
@@ -149,6 +167,7 @@ interface SiteCopy {
     hero: HeroCopy
     label: string
     title: string
+    files: { title: string; intro: string; items: readonly ListItem[] }
     steps: readonly ListItem[]
     disclosure: string
   }
@@ -208,52 +227,67 @@ const english: SiteCopy = {
   home: {
     hero: {
       lines: ['Describe the part', 'Create the model', 'Review the result'],
-      support:
-        'Create or modify CAD designs from an engineering request, then review the model, parameters, engineering checks, history, and downloadable files.',
-      action: 'View the workflow',
-      scroll: 'Scroll',
-      scrollLabel: 'Scroll to the core workflow',
+      support: 'Open a bearing housing in WordsWave. Rotate the saved model, cut through the flange, then look straight down the stepped bore.',
+      action: 'Explore exploded assemblies',
+      play: 'Play recording',
+      filmTitle: 'Bearing housing in the WordsWave workspace',
+      openVideo: 'Open the recording',
+      chaptersLabel: 'Play from a chapter',
+      chapters: ['Rotate the housing', 'Cut a section', 'Look down the bore'],
     },
-    values: {
-      label: 'Core workflow',
-      title: 'Complete the core CAD workflow in one workspace.',
-      support: 'Create or modify a design, inspect the result, and download the available files.',
-      items: [
-        {
-          title: 'Natural-language CAD',
-          description: 'Create or modify a CAD design from a written engineering request.',
-        },
-        {
-          title: 'Model review',
-          description: 'Inspect the preview, parameters, operation history, and engineering checks.',
-        },
-        {
-          title: 'File export',
-          description: 'Download the formats available for the generated design.',
-        },
+    plate: {
+      contents: 'On this page', nav: 'Motor mount example',
+      title: 'A motor mount, from request to drawing',
+      requestLabel: 'Example request',
+      request: 'Make a 120 × 80 mm motor mounting plate from 2 mm 5052 aluminum. Round the corners to R5. Add a 35 mm through hole at the center and four mounting holes for M5 screws on a centered 90 × 50 mm pattern.',
+      checkLabel: 'What to check in the model',
+      checks: [
+        { title: 'Hole spacing', description: 'Measure between hole centers. With the pattern centered, each mounting hole sits 15 mm from the two nearest edges.' },
+        { title: 'Screw fit', description: 'M5 identifies the screw size. Specify whether the plate needs tapped or clearance holes before settling on the hole diameter.' },
+        { title: 'Plate thickness', description: 'The top view shows hole positions. Turn the plate on edge or inspect its thickness parameter to check the 2 mm stock.' },
       ],
+      alt: 'Oblique CAD view of the motor mount with four corner holes and a larger central opening.',
+      caption: 'The plate in the recorded AutoCAD session. The four mounting holes surround the central opening.',
+      watch: 'Watch the motor mount being made',
+    },
+    gallery: {
+      title: 'Exploded assemblies',
+      choose: 'Choose an assembly',
+      play: 'Play teardown',
+      inspect: 'Inspect an assembly step',
+      bearing: {
+        name: 'Bearing housing',
+        title: 'Under the end cover',
+        description: 'The end cover holds the bearing in a recess in the housing. All three parts share the shaft axis.',
+        note: 'Assembly animation · 92 × 70 mm mounting flange',
+        steps: [
+          { title: 'Assembled', description: 'The central opening leaves a clear path for the shaft.' },
+          { title: 'Withdraw the screws', description: 'Four socket screws secure the cover to the housing.' },
+          { title: 'Lift the cover', description: 'The bearing shield and steel rings come into view.' },
+          { title: 'Lift out the bearing', description: 'The empty recess reveals the shoulder that locates the bearing.' },
+        ],
+      },
+      coupling: {
+        name: 'Jaw coupling',
+        title: 'Between the two hubs',
+        description: 'The jaws of one hub press against an elastic insert. The insert transfers torque to the jaws of the other hub.',
+        note: 'Assembly animation · two keyed hubs and a six-lobe insert',
+        steps: [
+          { title: 'Assembled', description: 'The orange insert sits between alternating metal jaws.' },
+          { title: 'Slide off the blue hub', description: 'Its three jaws withdraw along the shaft axis.' },
+          { title: 'Separate the silver hub', description: 'The second set of jaws clears the insert.' },
+          { title: 'Inspect the insert', description: 'Turn the insert to see the lobes that cushion the two halves.' },
+        ],
+      },
     },
     workflow: {
-      label: 'Workflow',
-      title: 'From engineering request to downloadable CAD output.',
-      support: 'Each step keeps the model information available for review and revision.',
-      steps: [
-        {
-          title: 'Describe',
-          input: 'Engineering request',
-          output: 'Specify the part, dimensions, material, and design constraints.',
-        },
-        {
-          title: 'Create',
-          input: 'CAD generation',
-          output: 'Generate editable geometry with an ordered operation history.',
-        },
-        {
-          title: 'Review',
-          input: 'Engineering checks',
-          output: 'Inspect parameters, engineering checks, history, and available export formats.',
-        },
-      ],
+      title: 'Inside a bearing housing',
+      desktop: {
+        title: 'Section through the seat',
+        description: 'The cutaway exposes the shoulder between the wider bearing seat and the smaller bore.',
+        alt: 'WordsWave desktop section view showing the shoulder inside the bearing housing and its flange mounting holes.',
+        enlarge: 'Open the full-size desktop section view',
+      },
     },
     closing: {
       label: 'Start with a specific engineering request',
@@ -279,7 +313,6 @@ const english: SiteCopy = {
     demo: {
       label: 'Interactive preview',
       title: 'Inspect a complete sample result.',
-      support: 'Switch example requests to review the model, parameters, engineering checks, operation history, and export formats.',
       toolbar: 'WordsWave / Interactive preview',
       synchronized: 'Sample model loaded',
       requests: 'Example requests',
@@ -348,19 +381,19 @@ const english: SiteCopy = {
     items: [
       {
         title: 'Brackets + mounts',
-        description: 'Create constrained plates, hole patterns, ribs, and fillets.',
+        description: 'Start with the mounting face. Give the plate thickness and hole pattern, then say which side must sit flush so ribs and fillets stay clear.',
       },
       {
         title: 'Jigs + fixtures',
-        description: 'Define datums, locating features, and tool-access clearances.',
+        description: 'Identify the face the workpiece rests on and the pins that locate it. Check how the part enters the fixture and where the clamp and tool need space.',
       },
       {
         title: 'Product enclosures',
-        description: 'Build shells, lids, bosses, vents, and assembly clearances.',
+        description: 'Locate the circuit board, fixing holes and connectors before setting wall thickness. Section the closed case to check the tallest component against the lid.',
       },
       {
         title: 'Prototype mechanisms',
-        description: 'Create editable concept geometry for changing requirements.',
+        description: 'Begin with two mating parts and define their axis or direction of travel. Change one dimension and check the clearance along that path.',
       },
     ],
   },
@@ -368,30 +401,39 @@ const english: SiteCopy = {
     hero: {
       label: 'Docs',
       title: 'Understand the core CAD workflow.',
-      support: 'Learn how to describe a part, review the generated model, check the result, and download files.',
+      support: 'Try a thickness change on a motor mount, compare it with the previous revision, then choose a file for the next person.',
       primary: 'Explore product',
     },
     label: 'Core workflow',
-    title: 'From engineering request to file export.',
+    title: 'Change the plate thickness and preserve the hole pattern.',
+    files: {
+      title: 'Choosing a file format',
+      intro: 'Open the file list for the revision you reviewed. The formats available depend on what the task produced.',
+      items: [
+        { title: 'STEP', description: 'For exchanging solid geometry with another CAD tool. After import, check the units and measure a known feature. The original feature history may not carry across.' },
+        { title: 'STL', description: 'For a slicer or mesh viewer. Check the units and overall dimensions before slicing, especially if the receiving software asks you to choose a unit.' },
+        { title: 'DXF', description: 'For a 2D outline or hole pattern when the task includes a drawing. Check one known distance and make sure the view contains the contours you need.' },
+      ],
+    },
     steps: [
       {
         title: 'Describe',
-        description: 'Specify the part, dimensions, material, and design constraints.',
+        description: 'Specify the plate outline, thickness and hole spacing. State that the 90 mm horizontal dimension runs between hole centers and that the pattern is centered.',
       },
       {
         title: 'Review',
-        description: 'Inspect the model preview, parameters, and operation history.',
+        description: 'Request a single edit: increase the thickness from 2 to 3 mm and keep the outline and hole positions unchanged.',
       },
       {
         title: 'Verify',
-        description: 'Review the available geometry and manufacturing checks.',
+        description: 'Check thickness from the side, then compare hole size and spacing from above before committing the revision.',
       },
       {
         title: 'Export',
-        description: 'Choose an available format for downstream work.',
+        description: 'Identify the revision, units, material and change when handing off the file. Choose STEP if the recipient needs a solid and the task produced one.',
       },
     ],
-    disclosure: 'This website provides an overview of the current product workflow. Detailed guidance will be added as the product documentation develops.',
+    disclosure: 'Follow a single change from the initial dimensions to the revision you hand over.',
   },
   about: {
     hero: {
@@ -529,81 +571,96 @@ const chinese: SiteCopy = {
     backToTop: '返回顶部',
   },
   footer: {
-    note: '本网站中的交互模型为 WordsWave 工作区的功能示意。',
+    note: '产品页里的交互模型供试阅，首页另有实际操作录屏。',
   },
   home: {
     hero: {
-      lines: ['描述零件需求', '生成 CAD 模型', '检查输出结果'],
-      support: '根据工程需求创建或修改 CAD 设计，并查看模型、参数、工程检查、历史记录和可下载文件。',
-      action: '查看工作流程',
-      scroll: '向下',
-      scrollLabel: '滚动到核心流程',
+      lines: ['写下设计要求', '生成零件模型', '逐项核对尺寸'],
+      support: '用文字交代零件的尺寸和做法，在浏览器里检查模型。这段实录里，工程师转动轴承座、剖开法兰，再从上方看孔内的台阶。',
+      action: '查看零件拆解',
+      play: '播放实录',
+      filmTitle: 'WordsWave 工作区实录 · 法兰轴承座',
+      openVideo: '打开实机录屏',
+      chaptersLabel: '选择录屏播放起点',
+      chapters: ['旋转轴承座', '打开剖切', '切到俯视'],
     },
-    values: {
-      label: '核心流程',
-      title: '在一个工作区完成 CAD 核心流程。',
-      support: '创建或修改设计，检查输出结果，并下载当前可用文件。',
-      items: [
-        {
-          title: '自然语言 CAD',
-          description: '通过书面工程需求创建或修改 CAD 设计。',
-        },
-        {
-          title: '模型检查',
-          description: '查看模型预览、参数、操作历史和工程检查。',
-        },
-        {
-          title: '文件导出',
-          description: '下载当前设计可用的文件格式。',
-        },
+    plate: {
+      contents: '首页目录', nav: '安装板实例',
+      title: '一块电机安装板，该怎么描述？',
+      requestLabel: '需求可以这样写',
+      request: '做一块电机安装板，用 2 毫米厚的 5052 铝板。板长 120 毫米、宽 80 毫米，四角做成半径 5 毫米的圆角。正中开一个直径 35 毫米的通孔。四个 M5 螺钉安装孔按矩形居中排列，横向孔距 90 毫米，纵向孔距 50 毫米。',
+      checkLabel: '模型出来后，核对三处',
+      checks: [
+        { title: '孔距', description: '孔距从孔中心量。按这组尺寸，四个安装孔的中心到相邻两条板边都应是 15 毫米。' },
+        { title: '孔径', description: 'M5 是螺钉规格。螺钉要穿过铝板，还是要拧进铝板？先定连接方式，再定孔径。' },
+        { title: '板厚', description: '俯视图能看清孔位。要核对板厚，还得转到侧面量一量，或查看厚度参数是否为 2 毫米。' },
       ],
+      alt: 'AutoCAD 中的电机安装板，中央是大通孔，四角各有一个安装孔。',
+      caption: '录屏中的安装板。斜着看，中心孔、四个安装孔和板边都看得清。',
+      watch: '看这块板的建模实录',
+    },
+    gallery: {
+      title: '拆开看看，零件怎样配合',
+      choose: '选择装配件',
+      play: '播放拆解',
+      inspect: '查看拆解步骤',
+      bearing: {
+        name: '法兰轴承座',
+        title: '端盖下面有什么？',
+        description: '端盖将轴承固定在座孔内。沿轴线依次移开紧固件、端盖和轴承，就能看清轴承怎样落在台肩上。',
+        note: '装配拆解动画 · 安装底板 92 × 70 mm',
+        steps: [
+          { title: '装配状态', description: '端盖中央留有开口，供轴穿过。' },
+          { title: '取出螺钉', description: '四颗内六角螺钉把端盖固定在轴承座上。' },
+          { title: '提起端盖', description: '端盖移开后，可以看到轴承的防尘盖和内外圈。' },
+          { title: '取出轴承', description: '轴承离开座孔，露出定位用的台肩。' },
+        ],
+      },
+      coupling: {
+        name: '梅花联轴器',
+        title: '两个轮毂如何传递扭矩？',
+        description: '一个轮毂的凸爪挤压中间的弹性体，再由弹性体推动另一个轮毂。拆开后，两侧凸爪交错的位置一目了然。',
+        note: '装配拆解动画 · 两个带键槽轮毂与一个六瓣弹性体',
+        steps: [
+          { title: '装配状态', description: '橙色弹性体填在交错的金属凸爪之间。' },
+          { title: '移开蓝色轮毂', description: '三只凸爪沿轴线退出。' },
+          { title: '分离银色轮毂', description: '另一侧的凸爪也与弹性体脱开。' },
+          { title: '转动弹性体', description: '单独查看六个弹性瓣，它们在两侧凸爪之间起缓冲作用。' },
+        ],
+      },
     },
     workflow: {
-      label: '工作流程',
-      title: '从工程需求到可下载的 CAD 输出。',
-      support: '各步骤保留模型信息，便于检查和继续修改。',
-      steps: [
-        {
-          title: '描述',
-          input: '工程需求',
-          output: '说明零件、尺寸、材料和设计约束。',
-        },
-        {
-          title: '创建',
-          input: 'CAD 生成',
-          output: '生成可编辑几何和有序操作历史。',
-        },
-        {
-          title: '检查',
-          input: '工程检查',
-          output: '查看参数、工程检查、历史记录和可用导出格式。',
-        },
-      ],
+      title: '剖开一个法兰轴承座',
+      desktop: {
+        title: '从剖面看座孔',
+        description: '剖切后，大座孔和小通孔之间的台肩露了出来，能看清支承轴承的位置。',
+        alt: 'WordsWave 桌面剖切视图显示轴承座内部台肩、中心通孔和法兰安装孔。',
+        enlarge: '查看桌面剖切大图',
+      },
     },
     closing: {
       label: '从具体工程需求开始',
-      title: '创建模型、检查输出并继续编辑。',
-      secondary: '查看产品能力',
+      title: '把手头的零件画出来',
+      secondary: '看建模示例',
     },
   },
   product: {
     hero: {
       label: '产品',
-      title: '在一个工作区创建、编辑和检查 CAD。',
-      support: '使用自然语言生成或修改设计，查看结果、调整参数、运行可用检查并下载文件。',
+      title: '用文字建模，在图上核对尺寸',
+      support: '先看安装板的建模实录，再试着切换下面三个零件，看看尺寸、建模步骤和导出文件分别在哪儿。',
       primary: '打开工作区',
       secondary: '查看应用场景',
     },
     video: {
       label: '产品演示',
-      title: '查看工作区的实际操作。',
+      title: '电机安装板是怎么画出来的？',
       ariaLabel: 'WordsWave 产品演示',
       fallback: '当前浏览器无法播放此产品演示。',
     },
     demo: {
       label: '交互预览',
-      title: '查看完整示例结果。',
-      support: '切换示例需求，查看模型、参数、工程检查、操作历史和导出格式。',
+      title: '选一个零件，看看它的尺寸和做法',
       toolbar: 'WordsWave / 交互预览',
       synchronized: '示例模型已加载',
       requests: '示例需求',
@@ -622,37 +679,37 @@ const chinese: SiteCopy = {
     },
     evidence: {
       label: '模型检查',
-      title: '下载前检查模型信息。',
+      title: '交给下一位同事前，查些什么？',
       action: '查看应用场景',
       items: [
         {
           title: '模型参数',
-          label: '具名数值',
-          description: '查看具名尺寸、材料、间隙和特征数值。',
-          rows: ['具名尺寸', '单位', '修订数值'],
+          label: '尺寸名称和数值',
+          description: '按名称找到孔径、板厚或间隙。改过尺寸，再核对数值和单位。',
+          rows: ['尺寸名称', '单位', '修改后的数值'],
         },
         {
           title: '几何检查',
           label: '模型检查',
-          description: '查看实体完整性、约束状态和可用干涉检查结果。',
+          description: '看实体是否封闭、草图是否还留有自由度。有干涉检查结果时，再看零件是否相碰。',
           rows: ['封闭实体', '约束状态', '干涉结果'],
         },
         {
           title: '制造检查',
           label: '可用检查',
-          description: '查看可用的壁厚、拔模和工具空间检查结果。',
-          rows: ['最小壁厚', '拔模方向', '工具空间'],
+          description: '按加工方法看报告。薄壁件留意最薄处，注塑件留意拔模方向，切削件留意刀具能否伸进去。',
+          rows: ['最小壁厚', '拔模方向', '刀具空间'],
         },
         {
           title: '操作历史',
           label: '构建顺序',
-          description: '按顺序查看模型的创建步骤。',
+          description: '顺着草图、拉伸、开孔往回看，找到要改的那一步。',
           rows: ['草图', '特征顺序', '变更历史'],
         },
         {
           title: '导出格式',
           label: '可用文件',
-          description: '查看可下载的几何文件和配套信息。',
+          description: '接着改实体可用 STEP，准备切片可用 STL。下载前先核对版本。',
           rows: ['STEP / STL', 'SVG / DXF', '模型信息'],
         },
       ],
@@ -661,86 +718,95 @@ const chinese: SiteCopy = {
   useCases: {
     hero: {
       label: '应用场景',
-      title: '适用于常见机械设计任务的 CAD 工作流程。',
-      support: '创建支架、夹具、外壳和原型机构等可编辑设计。',
+      title: '支架、夹具和外壳，各该盯住哪些尺寸？',
+      support: '装支架要对孔，做夹具要定基准，画外壳要给电路板留位置。零件用途不同，第一句话要交代的事也不同。',
       primary: '查看产品',
       secondary: '阅读文档',
     },
     label: '应用',
-    title: '常见工程应用场景。',
-    support: '从工程需求开始，检查生成的模型和当前可用检查。',
+    title: '按零件用途写需求',
+    support: '把装配时最怕出错的地方先写下来。模型画好后，就从这些地方查起。',
     items: [
       {
         title: '支架与安装件',
-        description: '创建带约束的板件、孔阵列、加强筋与圆角。',
+        description: '先说明支架贴在哪个面上，再给板厚、安装孔径和中心距。若一侧要贴平，写明圆角和加强筋可以放在哪一侧。',
       },
       {
         title: '工装与夹具',
-        description: '定义基准、定位特征和工具空间间隙。',
+        description: '定义基准、定位特征和刀具空间间隙。',
       },
       {
         title: '产品外壳',
-        description: '构建壳体、上盖、支柱、通风口与装配间隙。',
+        description: '给出电路板长宽、固定孔位置和接口朝向，再定壁厚。合盖前看看剖面，检查支柱和板上的螺钉孔是否对齐，最高的元件会不会顶住上盖。',
       },
       {
         title: '原型机构',
-        description: '为变化中的需求创建可编辑概念几何。',
+        description: '先画相互配合的两件，标出转轴或滑动方向。试改一个关键尺寸，再看相邻零件有没有挡住行程。',
       },
     ],
   },
   docs: {
     hero: {
       label: '文档',
-      title: '了解 CAD 核心工作流程。',
-      support: '了解如何描述零件、检查生成模型、查看检查结果并下载文件。',
+      title: '第一次用 WordsWave 画零件',
+      support: '从一块安装板入手，试着写需求、复核孔位，再给同事导出合适的文件。',
       primary: '查看产品',
     },
     label: '核心流程',
-    title: '从工程需求到文件导出。',
+    title: '怎样改一处尺寸，又保住原来的孔位？',
+    files: {
+      title: '导出时选哪种格式？',
+      intro: '先打开刚核对过的版本，再看文件列表。这次任务生成了哪些文件，就能下载哪些文件。',
+      items: [
+        { title: 'STEP', description: '要把实体交给同事，用另一套 CAD 软件接着设计，可以选 STEP。对方打开后，先复核一个已知尺寸。原模型的草图和建模步骤不一定会一起带过去。' },
+        { title: 'STL', description: '要把模型送进切片软件，可以选 STL。导入时留意单位，再核对外形尺寸。比如安装板长 120 毫米，切片软件里看到的也应是 120 毫米。' },
+        { title: 'DXF', description: '只需要板件的平面轮廓和孔位，可以看文件列表里有没有 DXF。打开图后，先量孔距，再核对要用的轮廓线是否齐全。' },
+      ],
+    },
     steps: [
       {
         title: '描述',
-        description: '说明零件、尺寸、材料和设计约束。',
+        description: '先定底板长宽、板厚和孔距。写“横向孔距 90 毫米”时，注明从孔中心量，并说明孔组是否居中。',
       },
       {
-        title: '审查',
-        description: '查看模型预览、参数和操作历史。',
+        title: '提出修改',
+        description: '例如原板厚 2 毫米，现在想改成 3 毫米。可以写“只把板厚改为 3 毫米，外形和所有孔位保持原样”。',
       },
       {
-        title: '验证',
-        description: '查看当前可用的几何和制造检查。',
+        title: '对照两版模型',
+        description: '从侧面核对板厚，再从正面复核孔径和孔距。确认改对后，再把这次修改提交为新版本。',
       },
       {
         title: '导出',
-        description: '选择可用格式，衔接后续工作。',
+        description: '把确认过的版本交给同事，并说明单位、材料和改动。若对方要接着改实体，先看看文件列表里有没有 STEP。',
       },
     ],
-    disclosure: '本网站概述当前产品工作流程。随着产品文档完善，将补充更详细的使用说明。',
+    disclosure: '下面用一次板厚修改举例。先写清改哪儿、哪些尺寸要保留，再对照修改前后的模型。',
   },
   about: {
     hero: {
       label: '关于',
-      title: '用于 CAD 创建与检查的 AI 工程工作区。',
-      support: 'WordsWave 将自然语言工程需求与可编辑 CAD 模型、工程检查、历史记录和文件导出整合在一个工作区。',
+      title: 'WordsWave 能帮你做什么？',
+      support: '把零件的用途、尺寸和装配要求写下来，就可以开始建模。拿到第一版后，还能接着改参数、查剖面，把确认过的版本交给同事。',
       primary: '查看产品',
     },
     label: '产品方式',
-    title: '面向实际工程工作设计。',
+    title: '零件改过几轮，怎样看得明白？',
     principles: [
       {
         title: '可编辑模型',
-        description: '生成的设计支持继续调整参数和特征。',
+        description: '孔径变了，先找到对应的孔特征和直径参数，再告诉工作区要改成多少。',
       },
       {
-        title: '可检查结果',
-        description: '集中查看模型参数、操作历史和当前可用检查。',
+        title: '看清改动',
+        description: '转动模型能看外形，剖切能看内部。遇到阶梯孔，只看俯视图容易漏掉深度，还要对照剖面和参数。',
       },
       {
-        title: '清晰流程',
-        description: '在一个工作区处理工程需求、模型检查和可用导出文件。',
+        title: '交接版本',
+        description: '让同事打开已经提交的版本，针对具体特征写评论。下次改图时，就知道这条意见指的是哪个孔。',
       },
     ],
-    disclosure: '本网站展示 WordsWave 当前的产品方向和工作流程。',
+    disclosure: '以修改孔径为例，找到对应的特征，看清改动，再把同一版模型交给审阅的人。',
   },
   notFound: {
     label: '404',
@@ -752,7 +818,7 @@ const chinese: SiteCopy = {
       id: 'mounting-bracket',
       index: '01',
       title: '安装支架',
-      prompt: '创建 120 × 80 mm 安装支架，高 36 mm，包含四个 M8 间隙孔与 4 mm 边缘圆角。',
+      prompt: '做一个长 120 毫米、宽 80 毫米、高 36 毫米的安装支架。开四个供 M8 螺钉穿过的孔，边缘倒 R4 圆角。',
       envelope: '120 × 80 × 36 mm',
       model: 'bracket',
       parameters: [
@@ -763,7 +829,7 @@ const chinese: SiteCopy = {
       ],
       constraints: 8,
       validation: {
-        title: '可供审查',
+        title: '可以审图',
         details: ['封闭实体', '最小壁厚 6.0 mm', '孔距已验证'],
       },
       operations: ['草图', '拉伸', '孔 ×4', '圆角'],
@@ -806,7 +872,7 @@ const chinese: SiteCopy = {
       constraints: 11,
       validation: {
         title: '夹具检查完成',
-        details: ['基准对齐已检查', '工具空间充足', '刻字深度有效'],
+        details: ['基准对齐已检查', '刀具空间充足', '刻字深度有效'],
       },
       operations: ['底座', '凹槽 ×2', '基准销', '标记'],
       exports: ['STEP', 'STL', 'PDF'],

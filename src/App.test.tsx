@@ -23,9 +23,9 @@ describe('bilingual route tree', () => {
   it.each([
     ['/', /describe the partcreate the modelreview the result/i],
     ['/product', /create, edit, and review cad in one workspace/i],
-    ['/use-cases', /cad workflows for common mechanical design tasks/i],
+    ['/use-cases', /what are you designing/i],
     ['/docs', /understand the core cad workflow/i],
-    ['/about', /an ai engineering workspace for cad creation and review/i],
+    ['/about', /why keep each revision/i],
     ['/missing', /page not found/i],
   ])('renders %s directly', (path, heading) => {
     renderRoute(path)
@@ -55,7 +55,7 @@ describe('bilingual route tree', () => {
     fireEvent.click(screen.getAllByRole('button', { name: '中文' })[0])
 
     expect(
-      screen.getByRole('heading', { level: 1, name: /描述零件需求生成 CAD 模型检查输出结果/ }),
+      screen.getByRole('heading', { level: 1, name: /写下设计要求生成零件模型逐项核对尺寸/ }),
     ).toBeVisible()
     expect(document.documentElement).toHaveAttribute('lang', 'zh-CN')
     expect(window.localStorage.getItem(STORAGE_KEY)).toBe('zh')
@@ -64,7 +64,7 @@ describe('bilingual route tree', () => {
     firstRender.unmount()
     renderRoute('/docs')
 
-    expect(screen.getByRole('heading', { level: 1, name: /了解 CAD 核心工作流程/ })).toBeVisible()
+    expect(screen.getByRole('heading', { level: 1, name: /第一次用 WordsWave 画零件/ })).toBeVisible()
     expect(screen.getAllByRole('button', { name: '中文' })[0]).toHaveAttribute(
       'aria-pressed',
       'true',
@@ -78,7 +78,7 @@ describe('bilingual route tree', () => {
     expect(container.querySelector('.closing-inner > .eyebrow')).not.toBeInTheDocument()
     expect(screen.queryByText('Start with a specific engineering request')).not.toBeInTheDocument()
     expect(
-      screen.getByRole('heading', { level: 2, name: /complete the core cad workflow/i }),
+      screen.getByRole('heading', { level: 2, name: /a motor mount, from request to drawing/i }),
     ).toBeVisible()
 
     fireEvent.click(screen.getAllByRole('button', { name: '中文' })[0])

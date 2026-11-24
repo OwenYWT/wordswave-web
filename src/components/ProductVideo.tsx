@@ -1,5 +1,6 @@
 import { useEffect, useRef, useState } from 'react'
-import { productVideoUrl } from '../config'
+import { productVideoUrl, publicUrl } from '../config'
+import { interior } from '../i18n/interior'
 import { useLanguage } from '../i18n/LanguageContext'
 
 const reducedMotionQuery = '(prefers-reduced-motion: reduce)'
@@ -9,7 +10,7 @@ function readsReducedMotion() {
 }
 
 export function ProductVideo() {
-  const { copy } = useLanguage()
+  const { copy, language } = useLanguage()
   const [reducedMotion, setReducedMotion] = useState(readsReducedMotion)
   const videoRef = useRef<HTMLVideoElement>(null)
   const video = copy.product.video
@@ -60,11 +61,25 @@ export function ProductVideo() {
             muted
             playsInline
             preload="metadata"
+            poster={publicUrl('media/motor-mount-autocad.webp')}
             ref={videoRef}
             src={productVideoUrl}
           >
             {video.fallback}
           </video>
+        </div>
+        <div className="reel-chapters product-chapters" role="group" aria-label={copy.home.hero.chaptersLabel}>
+          {[0, 16, 29].map((start, index) => (
+            <button key={start} type="button" onClick={() => {
+              const video = videoRef.current
+              if (!video) return
+              video.currentTime = start
+              void video.play().catch(() => {})
+            }}>
+              <time dateTime={`PT${start}S`}>0:{String(start).padStart(2, '0')}</time>
+              {interior[language].chapters[index]}
+            </button>
+          ))}
         </div>
       </div>
     </section>

@@ -19,13 +19,15 @@ Set `VITE_WORKSPACE_URL` to point the shared workspace calls to action at an ava
 VITE_WORKSPACE_URL=https://example.com/workspace npm run dev
 ```
 
-When the variable is not set, workspace actions lead to the local `/product` page.
+When the variable is not set, workspace actions open `https://www.wordswave.ai/`.
 
 ## Product media
 
 - `public/media/wordswave-logo.jpg` is the supplied source logo. Shared brand lockups crop it non-destructively with CSS.
 - `public/media/wordswave-product-demo.mp4` is the supplied Product-page demo. It autoplays muted, loops, plays inline, and retains native controls.
-- The demo does not autoplay when the visitor requests reduced motion.
+- The product-page demo respects reduced motion. Homepage videos play on request.
+- `bearing-section.mp4` is a recording of a saved housing revision in the running WordsWave workspace. The desktop and mobile captures show the same part.
+- `exploded-bearing.mp4` and `exploded-coupling.mp4` are rendered assembly illustrations. Their section on the homepage lets visitors pause at each disassembly step.
 
 ## Verification
 
